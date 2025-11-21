@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plumbing Services in Hickman & Lincoln | Crawford Plumbing</title>
+<meta name="description" content="Crawford Plumbing is a family-owned plumbing company serving Hickman, Lincoln and Lancaster County. Honest service, upfront pricing and 24/7 emergency plumbing help.">
+<style>
+  /* Basic Reset */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f7f7f7; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  /* Colors */
+  :root {
+    --primary: #0a3d62; /* deep blue */
+    --secondary: #f07c00; /* warm orange accent */
+    --light-bg: #ffffff;
+    --dark-bg: #0a3d62;
+    --muted-text: #666;
+  }
+  /* Container */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1rem; }
+  /* Header */
+  header { background-color: var(--dark-bg); color: #fff; position: sticky; top: 0; z-index: 1000; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+  .logo { font-size: 1.5rem; font-weight: bold; }
+  nav ul { display: flex; gap: 1.5rem; }
+  nav a { color: #fff; font-weight: 500; }
+  .call-now-btn { background-color: var(--secondary); padding: 0.5rem 1rem; border-radius: 4px; color: #fff; margin-left: 1rem; }
+  /* Mobile Nav */
+  .menu-toggle { display: none; cursor: pointer; }
+  @media (max-width: 768px) {
+    nav ul { display: none; flex-direction: column; background-color: var(--dark-bg); position: absolute; top: 60px; right: 0; width: 200px; border-radius: 4px; }
+    nav ul.active { display: flex; }
+    .menu-toggle { display: block; color: #fff; font-size: 1.5rem; }
+  }
+  /* Hero */
+  .hero { background-color: var(--primary); color: #fff; padding: 4rem 0; text-align: center; }
+  .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+  .hero p { font-size: 1.1rem; margin-bottom: 1.5rem; }
+  .hero .btn-group { margin-top: 1rem; }
+  .btn { display: inline-block; padding: 0.75rem 1.5rem; border-radius: 4px; margin: 0.5rem; font-weight: bold; }
+  .btn-primary { background-color: var(--secondary); color: #fff; }
+  .btn-secondary { background-color: #fff; color: var(--primary); border: 2px solid var(--secondary); }
+  .trust-list { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+  .trust-item { background-color: rgba(255,255,255,0.1); padding: 1rem 1.5rem; border-radius: 4px; }
+  /* Sections */
+  section { padding: 3rem 0; }
+  section h2 { text-align: center; margin-bottom: 2rem; font-size: 2rem; color: var(--primary); }
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 1.5rem; }
+  .service-card { background-color: var(--light-bg); padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: transform 0.2s; }
+  .service-card:hover { transform: translateY(-5px); }
+  .service-card h3 { margin-bottom: 0.5rem; color: var(--primary); }
+  .service-card p { color: var(--muted-text); }
+  /* Why Choose */
+  .reasons { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 1.5rem; }
+  .reason { background-color: var(--light-bg); padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .reason h3 { margin-bottom: 0.5rem; color: var(--primary); }
+  /* About */
+  .about-text { max-width: 800px; margin: 0 auto; color: var(--muted-text); line-height: 1.6; }
+  /* Reviews */
+  .reviews { display: grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 1.5rem; }
+  .review { background-color: var(--light-bg); padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); font-style: italic; }
+  .review p { margin-bottom: 0.5rem; }
+  .review span { font-weight: bold; color: var(--primary); }
+  /* How It Works */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 1.5rem; counter-reset: step; }
+  .step { background-color: var(--light-bg); padding: 1.5rem; border-radius: 8px; position: relative; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .step::before { counter-increment: step; content: counter(step); position: absolute; top: -15px; left: -15px; background-color: var(--secondary); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  .step h3 { margin-bottom: 0.5rem; color: var(--primary); }
+  /* FAQ */
+  .faq-item { background-color: var(--light-bg); padding: 1.25rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 1rem; }
+  .faq-item h4 { margin-bottom: 0.5rem; color: var(--primary); }
+  /* Contact */
+  .contact { background-color: var(--primary); color: #fff; }
+  .contact .container { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
+  .contact-info, .contact-form { flex: 1 1 300px; }
+  .contact-info h3 { margin-bottom: 1rem; }
+  .contact-info p { margin-bottom: 0.5rem; }
+  .contact-form form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-form input, .contact-form textarea { padding: 0.75rem; border: none; border-radius: 4px; }
+  .contact-form button { background-color: var(--secondary); color: #fff; padding: 0.75rem; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+  .contact-form button:hover { opacity: 0.9; }
+  /* Footer */
+  footer { background-color: var(--dark-bg); color: #ddd; padding: 2rem 0; text-align: center; }
+  footer p { margin-bottom: 0.5rem; }
+  footer a { color: #ddd; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.querySelector('.menu-toggle');
+  const navList = document.querySelector('nav ul');
+  toggle.addEventListener('click', () => {
+    navList.classList.toggle('active');
+  });
+});
+</script>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <div class="logo">Crawford Plumbing</div>
+    <div class="menu-toggle">&#9776;</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="tel:4025258599" class="call-now-btn">Call Now</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <h1>Honest Plumbing Services in Hickman & Lincoln</h1>
+    <p>Serving our community since 2004 with a Master Plumber’s 32+ years of experience and upfront pricing.</p>
+    <div class="btn-group">
+      <a href="tel:4025258599" class="btn btn-primary">Call Now: (402) 525-8599</a>
+      <a href="#contact" class="btn btn-secondary">Request Service</a>
+    </div>
+    <div class="trust-list">
+      <div class="trust-item">20+ years serving Hickman & Lincoln</div>
+      <div class="trust-item">Licensed Master Plumber</div>
+      <div class="trust-item">Honest, upfront pricing</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2>Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>General Plumbing Repair</h3>
+        <p>From leaky faucets to running toilets, we handle everyday plumbing repairs with care and precision.</p>
+      </div>
+      <div class="service-card">
+        <h3>Drain Cleaning</h3>
+        <p>Slow or clogged drain? We’ll clear the blockage and get your water flowing freely again.</p>
+      </div>
+      <div class="service-card">
+        <h3>Water Heater Repair & Replacement</h3>
+        <p>We repair and replace water heaters so you can enjoy hot water without interruption.</p>
+      </div>
+      <div class="service-card">
+        <h3>Leak Detection</h3>
+        <p>Suspect a hidden leak? We use modern techniques to find and fix leaks quickly.</p>
+      </div>
+      <div class="service-card">
+        <h3>Fixture Installation</h3>
+        <p>Need a new sink, faucet or toilet installed? We’ll set it up correctly the first time.</p>
+      </div>
+      <div class="service-card">
+        <h3>Sump Pump Installation</h3>
+        <p>Protect your basement from flooding with a professionally installed sump pump.</p>
+      </div>
+      <div class="service-card">
+        <h3>Sewer Line Repair</h3>
+        <p>We diagnose and repair sewer line issues to keep your home’s plumbing healthy.</p>
+      </div>
+      <div class="service-card">
+        <h3>Emergency Plumbing</h3>
+        <p>Plumbing disaster? Call us anytime — we’re available 24/7 for emergencies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <h2>Why Choose Crawford Plumbing?</h2>
+    <div class="reasons">
+      <div class="reason">
+        <h3>Experienced & Licensed</h3>
+        <p>Our owner, Pat Crawford, has over 32 years of experience and holds a Master Plumber license.</p>
+      </div>
+      <div class="reason">
+        <h3>Family-Owned & Trustworthy</h3>
+        <p>We’re a local, family-run business that treats customers like neighbours.</p>
+      </div>
+      <div class="reason">
+        <h3>Upfront Pricing</h3>
+        <p>You’ll know the cost before we start — no hidden fees or surprises.</p>
+      </div>
+      <div class="reason">
+        <h3>Fast & Available 24/7</h3>
+        <p>We’re here when you need us, with prompt service and emergency availability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2>About Crawford Plumbing</h2>
+    <div class="about-text">
+      <p>Crawford Plumbing began in 2004 when Pat Crawford turned his lifetime of plumbing know-how into a local business. Pat grew up learning the trade from his father and earned his Master Plumber license in 1998. More than two decades later, he still leads every job with the same values he learned at home: honesty, quality workmanship and doing the job right.</p>
+      <p>Based in Hickman, we proudly serve homeowners and businesses throughout Hickman, Lincoln and the greater Lancaster County area. Whether it’s a simple repair or a plumbing emergency in the middle of the night, our team treats every call with care and respect.</p>
+      <p>We believe in explaining your options in plain English, offering fair pricing and never pushing work you don’t need. Our goal is to be the plumbers you call again and recommend to your friends and family.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <h2>What Our Customers Say</h2>
+    <div class="reviews">
+      <div class="review">
+        <p>“Pat fixed our leak quickly and explained everything in plain language.”</p>
+        <span>– Sarah L.</span>
+      </div>
+      <div class="review">
+        <p>“They were honest about pricing and didn’t try to upsell.”</p>
+        <span>– Mark D.</span>
+      </div>
+      <div class="review">
+        <p>“Fast, friendly service when our water heater broke.”</p>
+        <span>– Jenna R.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>Call or Request Service</h3>
+        <p>Reach out by phone or through our form and tell us what’s going on.</p>
+      </div>
+      <div class="step">
+        <h3>We Diagnose the Problem</h3>
+        <p>We’ll take a look, pinpoint the issue and let you know what’s needed.</p>
+      </div>
+      <div class="step">
+        <h3>We Explain Your Options</h3>
+        <p>You get clear options and upfront pricing so you can make an informed decision.</p>
+      </div>
+      <div class="step">
+        <h3>We Do the Work</h3>
+        <p>Once you’re ready, we’ll fix the problem and ensure you’re satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h4>Do you provide free estimates?</h4>
+      <p>Yes. We explain the pricing upfront and there’s no obligation.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What areas do you serve?</h4>
+      <p>We serve Hickman, Lincoln and the greater Lancaster County area.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Do you offer 24/7 emergency service?</h4>
+      <p>Yes. We’re available around the clock for plumbing emergencies.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What payment options do you accept?</h4>
+      <p>We accept major credit cards, cash and checks.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Are you licensed and insured?</h4>
+      <p>Yes. Pat holds a Master Plumber license and our company is fully insured.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-info">
+      <h3>Need Help Now?</h3>
+      <p>Give us a call or send us a message — we’re here to help.</p>
+      <p><strong>Phone:</strong> <a href="tel:4025258599" style="color:#fff;">(402) 525-8599</a></p>
+      <p><strong>Email:</strong> <a href="mailto:crawfordplumbing@gmail.com" style="color:#fff;">crawfordplumbing@gmail.com</a></p>
+      <p><strong>Address:</strong> Box 227, Hickman, NE 68372</p>
+      <p><strong>Hours:</strong> Mon–Fri 8am–5pm, Sat 8am–12pm, Emergency service 24/7</p>
+      <p>No pressure — we’ll listen, explain your options and help you decide the best solution.</p>
+    </div>
+    <div class="contact-form">
+      <form>
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Your Phone" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="How can we help?" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Crawford Plumbing | Box 227, Hickman, NE 68372 | <a href="tel:4025258599">(402) 525-8599</a> | <a href="mailto:crawfordplumbing@gmail.com">crawfordplumbing@gmail.com</a></p>
+  <p>&copy; 2025 Crawford Plumbing. All rights reserved.</p>
+</footer>
+</body>
+</html>
